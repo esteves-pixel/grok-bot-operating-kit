@@ -1,0 +1,6 @@
+{
+  "channel": "email",
+  "to_role": "workshop-coordinator",
+  "subject": "Workshop series draft ready for review",
+  "body": "The public workshop page draft is ready. Please review the scorecard before any send."
+}

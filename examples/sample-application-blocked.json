@@ -1,0 +1,15 @@
+{
+  "application_id": "sample-workshop-blocked",
+  "title": "Neighborhood workshop series",
+  "fields": {
+    "applicant_name": "Northstar Studio",
+    "summary": "INTERNAL USE ONLY draft that still includes a private key marker: BEGIN PRIVATE KEY",
+    "problem": "A public form should never carry internal banners or key material.",
+    "approach": "Remove forbidden terms before asking for approval.",
+    "impact": "Cleaner submissions.",
+    "budget_narrative": "No spend in this draft.",
+    "timeline": "Four weeks.",
+    "team": "Founder plus review bots."
+  },
+  "urls": []
+}

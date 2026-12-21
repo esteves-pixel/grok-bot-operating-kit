@@ -1,0 +1,226 @@
+# Generic multi-bot organization for a solo founder.
+# Ready to run: grok-kit validate-roster examples/multi-bot-org.yaml
+version: 1
+organization:
+  name: Northstar Studio
+  operator: human-operator
+required_roles:
+  - scout
+  - builder
+  - red-team-judge
+  - ops
+cost_policy:
+  max_runs_per_week: 50
+gated_capabilities:
+  - external_send
+  - publish
+  - spend
+bots:
+  - id: scout-market
+    name: Market Scout
+    role: scout
+    purpose: Research public market signals and draft internal briefs.
+    capabilities: [research, draft]
+    human_approval: false
+    schedule:
+      kind: cron
+      expression: "0 8 * * 1-5"
+      runs_per_week: 5
+
+  - id: scout-docs
+    name: Docs Scout
+    role: scout
+    purpose: Watch public documentation and changelog pages for relevant changes.
+    capabilities: [research, draft]
+    human_approval: false
+    schedule:
+      kind: cron
+      expression: "0 9 * * 1"
+      runs_per_week: 1
+
+  - id: scout-inbound
+    name: Inbound Scout
+    role: scout
+    purpose: Summarize inbound requests into a triage queue for the operator.
+    capabilities: [research, draft]
+    human_approval: false
+    schedule:
+      kind: event
+      trigger: inbound_item
+      runs_per_week: 10
+
+  - id: builder-code
+    name: Code Builder
+    role: builder
+    purpose: Implement scoped code changes on a feature branch.
+    capabilities: [draft, code_change]
+    human_approval: false
+    schedule:
+      kind: event
+      trigger: approved_task
+      runs_per_week: 8
+
+  - id: builder-tests
+    name: Test Builder
+    role: builder
+    purpose: Add and run tests for builder output before review.
+    capabilities: [draft, test]
+    human_approval: false
+    schedule:
+      kind: event
+      trigger: builder_handoff
+      runs_per_week: 8
+
+  - id: builder-docs
+    name: Docs Builder
+    role: builder
+    purpose: Draft documentation and changelog notes from merged work.
+    capabilities: [draft]
+    human_approval: false
+    schedule:
+      kind: event
+      trigger: merge_ready
+      runs_per_week: 4
+
+  - id: builder-templates
+    name: Template Builder
+    role: builder
+    purpose: Maintain reusable playbooks and application templates.
+    capabilities: [draft]
+    human_approval: false
+    schedule:
+      kind: cron
+      expression: "0 10 * * 3"
+      runs_per_week: 1
+
+  - id: judge-adversarial
+    name: Adversarial Judge
+    role: red-team-judge
+    purpose: Run the Application Adversarial Gate and return PASS, FIX-FIRST, or BLOCKED.
+    capabilities: [review, scorecard]
+    human_approval: false
+    schedule:
+      kind: event
+      trigger: submission_ready
+      runs_per_week: 6
+
+  - id: judge-privacy
+    name: Privacy Judge
+    role: red-team-judge
+    purpose: Scan drafts for confidential terms, secrets, and unverified placeholders.
+    capabilities: [review, scorecard]
+    human_approval: false
+    schedule:
+      kind: event
+      trigger: submission_ready
+      runs_per_week: 6
+
+  - id: judge-cost
+    name: Cost Judge
+    role: red-team-judge
+    purpose: Review routine schedules for weekly usage-pool risk.
+    capabilities: [review, scorecard]
+    human_approval: false
+    schedule:
+      kind: cron
+      expression: "0 7 * * 1"
+      runs_per_week: 1
+
+  - id: ops-scheduler
+    name: Routine Scheduler
+    role: ops
+    purpose: Propose routine changes and keep schedules inside cost guardrails.
+    capabilities: [schedule_draft, draft]
+    human_approval: false
+    schedule:
+      kind: cron
+      expression: "0 7 * * 1-5"
+      runs_per_week: 5
+
+  - id: ops-ledger
+    name: Ledger Clerk
+    role: ops
+    purpose: Stage drafts onto the approval ledger and wait for a human record.
+    capabilities: [ledger_stage, draft]
+    human_approval: false
+    schedule:
+      kind: event
+      trigger: draft_ready
+      runs_per_week: 12
+
+  - id: ops-digest
+    name: Daily Digest
+    role: ops
+    purpose: Compile an internal digest of staged drafts awaiting approval.
+    capabilities: [draft]
+    human_approval: false
+    schedule:
+      kind: cron
+      expression: "0 17 * * 1-5"
+      runs_per_week: 5
+
+  - id: outreach-drafter
+    name: Outreach Drafter
+    role: builder
+    purpose: Draft outbound messages. Does not send.
+    capabilities: [draft]
+    human_approval: false
+    schedule:
+      kind: event
+      trigger: outreach_request
+      runs_per_week: 4
+
+  - id: outreach-sender
+    name: Outreach Sender
+    role: ops
+    purpose: Send an approved outbound message after a human approval record.
+    capabilities: [external_send]
+    human_approval: true
+    schedule:
+      kind: event
+      trigger: human_approved
+      runs_per_week: 4
+
+  - id: social-drafter
+    name: Social Drafter
+    role: builder
+    purpose: Draft social posts for review. Does not publish.
+    capabilities: [draft]
+    human_approval: false
+    schedule:
+      kind: cron
+      expression: "0 11 * * 2"
+      runs_per_week: 1
+
+  - id: social-publisher
+    name: Social Publisher
+    role: ops
+    purpose: Publish an approved post after a human approval record.
+    capabilities: [publish]
+    human_approval: true
+    schedule:
+      kind: event
+      trigger: human_approved
+      runs_per_week: 2
+
+  - id: finance-watch
+    name: Spend Watcher
+    role: ops
+    purpose: Report usage and spend against weekly guardrails. Does not pay.
+    capabilities: [research, draft]
+    human_approval: false
+    schedule:
+      kind: cron
+      expression: "0 18 * * 5"
+      runs_per_week: 1
+
+  - id: finance-spend
+    name: Spend Executor
+    role: ops
+    purpose: Execute an approved payment or budget change after human approval.
+    capabilities: [spend]
+    human_approval: true
+    schedule:
+      kind: event
+      trigger: human_approved
+      runs_per_week: 1

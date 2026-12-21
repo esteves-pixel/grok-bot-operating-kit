@@ -1,0 +1,15 @@
+# Intentionally invalid roster used by tests and the README failure example.
+# Missing human_approval on a sender, judge holds spend, and a 24/7 poller.
+version: 1
+organization:
+  name: Unsafe Demo Org
+  operator: human-operator
+bots:
+  - id: solo-agent
+    role: [scout, builder, red-team-judge, ops]
+    capabilities: [research, draft, spend]
+    human_approval: false
+    schedule:
+      kind: polling
+      interval_minutes: 5
+      runs_per_week: 2016

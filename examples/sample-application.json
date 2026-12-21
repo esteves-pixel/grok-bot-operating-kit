@@ -1,0 +1,51 @@
+{
+  "application_id": "sample-workshop-001",
+  "title": "Neighborhood workshop series for first-time founders",
+  "fields": {
+    "applicant_name": {
+      "value": "Northstar Studio",
+      "max_chars": 80
+    },
+    "summary": {
+      "value": "A four-session workshop that helps first-time founders turn a public problem statement into a scoped prototype, a test plan, and a human-reviewed launch checklist.",
+      "max_chars": 500
+    },
+    "problem": {
+      "value": "Early founders often ship public pages and outreach before anyone has checked claims, links, or character limits. The result is rework, broken URLs, and drafts that still contain unfinished notes.",
+      "max_chars": 1200
+    },
+    "approach": {
+      "value": "Each session produces one artifact: a one-page brief, a prototype repo, a red-team scorecard, and an approval ledger entry. A human operator reviews every external send. Public references live at https://example.com.",
+      "max_chars": 1500
+    },
+    "impact": {
+      "value": "Participants leave with a reusable review gate, a draft-then-approve habit, and a public project page that has already passed character-limit and placeholder checks.",
+      "max_chars": 800
+    },
+    "budget_narrative": {
+      "value": "Costs cover venue time, printed worksheets, and a small honorarium for a guest reviewer. No paid ads are included. Figures stay in the operator workbook until a human approves any purchase.",
+      "max_chars": 800
+    },
+    "timeline": {
+      "value": "Week 1 brief, week 2 prototype, week 3 adversarial review, week 4 human-gated launch rehearsal.",
+      "max_chars": 600
+    },
+    "team": {
+      "value": "One founder-operator, one builder bot, one red-team judge bot, and one ops bot. External sends stay locked until the operator records approval.",
+      "max_chars": 600
+    }
+  },
+  "urls": [
+    {
+      "label": "project site",
+      "url": "https://example.com"
+    },
+    {
+      "label": "reserved domains note",
+      "url": "https://www.iana.org/help/example-domains"
+    }
+  ],
+  "limits": {
+    "title": 120
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "application_id": "sample-workshop-fix-first",
+  "title": "Neighborhood workshop series for first-time founders",
+  "fields": {
+    "applicant_name": "Northstar Studio",
+    "summary": "Workshop draft still marked TBD until the venue is confirmed.",
+    "problem": "Founders ship pages with TODO notes still in the copy.",
+    "approach": "We will confirm the guest reviewer. [CONFIRM] honorarium amount.",
+    "impact": "Participants leave with a checklist.",
+    "budget_narrative": "Budget is TODO.",
+    "timeline": "Four weeks.",
+    "team": "Founder plus review bots."
+  },
+  "urls": [
+    {
+      "label": "project site",
+      "url": "https://example.invalid/missing-workshop-page"
+    }
+  ]
+}

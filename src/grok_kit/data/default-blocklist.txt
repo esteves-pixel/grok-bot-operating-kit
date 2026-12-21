@@ -1,0 +1,18 @@
+# Default forbidden / confidential terms for the Application Adversarial Gate.
+# One term or phrase per line. Matching is case-insensitive.
+# Lines starting with # are comments.
+
+CONFIDENTIAL
+INTERNAL USE ONLY
+DO NOT DISTRIBUTE
+DO NOT FORWARD
+PROPRIETARY AND CONFIDENTIAL
+BEGIN PRIVATE KEY
+BEGIN RSA PRIVATE KEY
+BEGIN OPENSSH PRIVATE KEY
+AWS_SECRET_ACCESS_KEY
+API_KEY=
+SECRET_KEY=
+password=
+passwd=
+Authorization: Bearer

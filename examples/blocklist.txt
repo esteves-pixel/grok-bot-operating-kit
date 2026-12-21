@@ -1,0 +1,8 @@
+# Example blocklist for: grok-kit gate-check examples/sample-application.json --blocklist examples/blocklist.txt
+CONFIDENTIAL
+INTERNAL USE ONLY
+DO NOT DISTRIBUTE
+BEGIN PRIVATE KEY
+API_KEY=
+SECRET_KEY=
+password=

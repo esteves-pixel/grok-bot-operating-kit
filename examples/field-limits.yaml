@@ -1,0 +1,10 @@
+# Optional override file for: grok-kit gate-check ... --limits examples/field-limits.yaml
+title: 120
+applicant_name: 80
+summary: 500
+problem: 1200
+approach: 1500
+impact: 800
+budget_narrative: 800
+timeline: 600
+team: 600

@@ -2,7 +2,7 @@
 
 Open-source operating kit for a solo founder running a production multi-agent team on **Grok Bot** and **Grok Build**. Agents draft. A red-team judge scores. A human approval record unlocks every external send, post, or spend. Routines stay inside weekly cost guardrails.
 
-This repository is real, installable Python: a CLI, a test suite, sanitized playbooks, and sample manifests you can run out of the box.
+Includes an installable Python CLI, a 60-test pytest suite, sanitized playbooks, and runnable sample manifests.
 
 ## Why human-gated teams stay reviewable
 

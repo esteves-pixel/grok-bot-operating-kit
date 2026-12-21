@@ -1,5 +1,10 @@
 # grok-bot-operating-kit
 
+[![CI](https://github.com/esteves-pixel/grok-bot-operating-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/esteves-pixel/grok-bot-operating-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Release](https://img.shields.io/github/v/release/esteves-pixel/grok-bot-operating-kit?label=release)](https://github.com/esteves-pixel/grok-bot-operating-kit/releases/latest)
+
 Open-source operating kit for a solo founder running a production multi-agent team on **Grok Bot** and **Grok Build**. Agents draft. A red-team judge scores. A human approval record unlocks every external send, post, or spend. Routines stay inside weekly cost guardrails.
 
 Includes an installable Python CLI, a 60-test pytest suite, sanitized playbooks, and runnable sample manifests.
@@ -149,12 +154,18 @@ src/grok_kit/          installable package and CLI
 tests/                 pytest suite for CLI, roster, gate, and ledger
 examples/              sanitized manifests and submissions
 playbooks/             operator playbooks
+CONTRIBUTING.md        how to contribute and run the tests
+SECURITY.md            security policy and private reporting
 .github/workflows/     CI
 ```
 
 ## Privacy
 
 Samples use generic studio names, `example.com` URLs, and role labels such as `human-operator`. Do not put real personal emails, phone numbers, API keys, vault IDs, or private client data in manifests or submissions. The gate blocklist is a backstop, not a license to paste secrets into drafts.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability privately, see [SECURITY.md](SECURITY.md).
 
 ## License
 
